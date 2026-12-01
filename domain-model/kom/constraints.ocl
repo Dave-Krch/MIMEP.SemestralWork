@@ -1,0 +1,26 @@
+/* 1: Clovek, ktery je civilni obchodnik, nemuze mit sama sebe jako komoditu v obchodu, ktery vyrizuje */
+context Trade 
+inv: self.TradeComodity->excludes(self.CivilTrader)
+
+/* 2: Obsahem obchodu musi byt minimalne 1kg drogy nebo 10 kusu zbrani, nebo 5 lidi, jinak se kartelu nevyplati */
+context Trade
+let drugs: Set(DrugContainer) = self.tradedCommodities->select(tc | tc.oclIsTypeOf(DrugContainer))
+let weapons: Set(Weapon) = self.tradedCommodities->select(tc | tc.oclIsTypeOf(Weapon))
+let people: Set(Civilian) = self.tradedCommodities->select(tc | tc.oclIsTypeOf(Civilian))
+inv: drugs->collect(d | d.weight)->sum() >= 1 or weapons->size() >= 10 or people->size() >= 5
+
+/* 3: Sicario si muze vyrizovat ucty jenom s enemy cartelem */
+context Job
+inv: self.Sicario.SicarioCollective.Cartel.enemyCartel->contains(self.cartel)
+
+/* 4: Pokud se person stane cartel member, bude cartel member dokud neprestane existovat */
+context Person
+inv: self.oclIsTypeOf(CartelMember) implies self.allInstances()->forAll(p | p = not p.oclIsTypeOf(Civilian))
+
+/* 5: CivilTrader musi byt ve veku mezi 18 a 99 lety */
+context CivilTrader
+inv: self.age >= 18 and self.age <= 99
+
+/* 6: Cartel nemsi byt nepritel sam se se bou
+context Cartel
+inv: self.enemyCartel <> self
