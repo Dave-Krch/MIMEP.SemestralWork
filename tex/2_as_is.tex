@@ -1,125 +1,266 @@
 \chapter{Organization Essence Revealing (As-Is)}
 
-%TODO: remove the instructions
-
-The goals of this chapter are to perform an Organisation Essence Revealing (OER) analysis as described in~\cite{dietz2015teoo,dietz2020enterprise}. We will only do the following steps: 
-
-\begin{enumerate}
-	\item Provide the domain description and perform the OER analysis in order to identify transactions.
-	\begin{enumerate}
-		\item Write the project domain description into this document. The domain should have at least 5 ontological transactions. Each transaction needs to have at least 5 acts defined.
-		\item Perform the OER analysis and find \oact{ontological acts}, \iact{informational acts} and \dact{documental acts}. 
-		\item Identify all transaction kinds and explicitly highlight them in the text, including their identification (preferably numerical) and the specific ontological act involved in the transaction. For example, \oact{[TK01/rq]} indicates that the ontological act is a \textit{request} belonging to \textit{transaction kind no. 1}. Number the transaction kinds TK01, TK02, \ldots, and the actor roles to match: the executor of TK01 is AR01, the executor of TK02 is AR02, and so on. An initiator outside the organisation whose internals you do not model is a composite transactor role, CTAR01, CTAR02, \ldots
-	\end{enumerate}
-    \item Create an extended Transaction Result Table (e-TRT). Map the identified ontological acts from Step 2 to their corresponding transactions and specific transaction acts, organizing them into coherent and complete transaction structures. Refer to~\cref{tab:etrt} for an example. For each transaction, also provide a properly formulated name, its resulting product, and the (DEMO) actor roles of both the initiator and executor. If any transaction act lacks a corresponding ontological act identified in the domain description, it may be left empty—however, indicate explicitly that it is missing and verify carefully that this is indeed the case.
-    \item Create a Subject-Actor Table to clearly distinguish between domain-specific roles and their corresponding DEMO actor roles within the transactions. See~\cref{tab:subjectactortable}.
-    \item Produce diagrams; all of them need to be in English.
-    \begin{enumerate}
-    	\item Produce the Coordination Structure Diagram (CSD) at the ontological level only, see~\cref{fig:csdModel}.
-    	\item Produce the Process Structure Diagram (PSD), see~\cref{fig:psdModel}.
-    	\item Produce the Object Fact Diagram (OFD). The result should be detailed enough for someone to derive a database model from it. Ensure it includes at least 5 entities and 15 attributes. See~\cref{fig:ofdModel}.
-    \end{enumerate}
-    \item Summarize your modeling thoughts and revelations. 
-\end{enumerate}
-
-\textbf{Correct models are not created on the first iteration, one must go through the steps many times, combine and split transactions to achieve the final result.} 
-
 \section{OER Step 1: Distinguishing Performa-Informa-Forma}
 
-Legend: 
+Legend:
 \begin{itemize}
     \item \oact{Ontological Act [Transaction Kind/Act type]}
     \item \iact{Informational Act}
     \item \dact{Documental Act}
 \end{itemize}
 
-The process description of the Volley Case and its OER analysis was taken from the Enterprise Ontology book~\cite{dietz2020enterprise}
+\subsection{Process of Becoming a Member}
 
-\paragraph{\S 1 Preliminary Rules}
+\subsubsection{Aspirant Contacts the Cartel}
+An outside person who wants to become a cartel member approaches an
+established cartel member, referred to as the patron from now on, and
+\oact{asks if he can become a member} \oact{[TK01/rq]}. He also tells him why
+he should become a member and whether he has any recommendations from
+established members. The patron does a quick interview and background check.
+If the aspirant matches the requirements (a clean anti-criminal history,
+relatives who can be used as collateral, recommendation from established
+members), he \oact{informs the aspirant that they have been accepted for the
+initiation process} \oact{[TK01/pm]} and starts the process. If the background
+check is insufficient, the established member can \oact{reject the
+application} \oact{[TK01/dc]} either by informing him verbally or by sending
+him on a permanent vacation.
 
-\begin{enumerate}[label={(\arabic*)}]
-\item One can \oact{become member of the tennis club Volley[TK01]} by \oact{sending a letter}\oact{[TK01/rq]} to the club by \iact{postal mail}. In the letter one has to mention \iact{one’s surname and first name, birth date, gender, telephone number, and postal mail address (street, house number, zip code, and town)}. Adam, the administrator of Volley, \dact{empties the mailbox} daily and checks whether the information provided is complete. If not, he \dact{makes a telephone call} to the sender in order \iact{to complete the data}. Once a letter is complete, Adam \dact{writes an incoming mail number and the date on the letter, records the letter in the letter book, and puts it in a folder}. 
-\item Every Wednesday evening, Adam \dact{takes the folder} to Eve, the secretary of Volley. He also \dact{takes the member register with him}. If Eve \oact{decides that an applicant can become member of Volley[TK01/pm]}, \dact{she stamps ‘new member’ on the letter and writes the date below it. She then hands the letter to Adam in order to add the new member to the member register. This is a book with numbered lines. Each new member is entered on a new line. The line number is the number by which the new member is referenced in the administration}. Next, Eve \iact{calculates the fee} that the new member \oact{has to pay [TK02]} for the remaining part of the calendar year. She asks Adam for the \iact{annual fee}, as \oact{decided at the general assembly [TK out of scope]}, which Adam \dact{has recorded on a sheet of paper}. Then, she asks Adam to \dact{write down the amount in the member register}. 
-\item If Eve \oact{does not allow an applicant to become member[TK01/dc]} (e.g. because he or she is too young or because the maximum number of members has been reached), Adam will \oact{send a letter}\oact{[TK02/rq]} in which he \iact{explains why the applicant cannot (yet) become member of Volley}.
-\end{enumerate}
+\subsubsection{Initiation Task}
+An established cartel member chooses an initiation task (most of the time the
+task involves settling scores with low-level cartel associates) and
+\oact{tells him its details} \oact{[TK02/rq]}. The aspirant verbally
+\oact{accepts the task} \oact{[TK02/pm]}, in most cases right away. If not,
+\oact{the initiation fails immediately and results in the aspirant's early
+demise} \oact{[TK02/dc]}, because he has lost the cartel's respect even before
+gaining it. The aspirant then \oact{executes the task} \oact{[TK02]} and
+\oact{contacts the member afterward} \oact{[TK02/da]}. The member then
+evaluates the result. If the aspirant completed the task, he
+\oact{informs him that he succeeded and the initiation is complete}
+\oact{[TK02/ac]}. If not, he evaluates the severity of the failure and
+\oact{proceeds as with a failed background check} \oact{[TK02/rj]}.
 
-\paragraph{\S 2 Some Other Rules}
+\subsubsection{Initiation Completion}
+When the aspirant successfully completes the task, \oact{the patron informs
+him that he can become a cartel member} \oact{[TK01/da]}. The aspirant
+\oact{accepts the initiation by showing up at his initiation ceremony}
+\oact{[TK01/ac]}. He can also \oact{reject it by leaving the country
+immediately} \oact{[TK01/rj]}; if he chooses any other way, it will not end
+well for him. The patron then brands the aspirant with the company insignia
+and then contacts his superiors, informing them of the process so that the
+superior can \iact{update company documentation and record that the corresponding
+department has a new member}. From now on, \oact{the aspirant is officially a
+new member} \oact{[TK01]}.
 
-\begin{enumerate}[label={(\arabic*)}]
-\item When all applications are processed, Adam \dact{takes the letters and the member register home} and \iact{prepares an invoice} to all new members for the \oact{payment of the first fee[TK02]}. He \oact{sends these invoices}\oact{[TK02/rq]} \dact{by postal mail}. Payments have to be performed by bank transfers.
-\item As soon as \oact{a bank statement is received}\oact{[TK02/da]}, Adam \dact{prints a card} on which \iact{the member number, the starting date, the name, the date of birth, the gender, and the residence} are mentioned. \oact{The card is sent}\oact{[TK01/da]} \dact{to the new member by postal mail}.
-\end{enumerate}
+The aspirant can change his mind and \oact{not continue the initiation}
+\oact{[TK01/rv rq]} or \oact{the task} \oact{[TK02/rv pm]}. But, as before
+with declining any cartel offers, aspirants usually do not do this because of
+the implication.
 
-\paragraph
-## Process of becoming a member
+On the other hand, \oact{the patron or any higher-ranking member can terminate
+the initiation} \oact{[TK01/rv pm]} without giving any particular reason. The
+aspirant is then usually informed non-verbally by an established member or
+another aspirant going through his initiation.
 
-### Aspirant contacts cartel
-Outside person wants to become a cartel member, he approaches an estabilished cartel member and asks for employment. Existing cartel member does a quick interview and background check. If aspirant matches requirements (clean anti-criminal history, relatives which can be used as colateral, recommendation from estabilished members) he informs aspirant that they have been accepted for initiation process, and starts the process. If the background check is not sufficent, estabilished member can reject the application either by informing him verbaly, or sending him on a permanent vacation.
+\subsection{Trade}
 
-### Initiation task
-Estabilished cartel member choses an initiation task (most of the times the task involves settling of scores with low level cartel associates) and tells its details to the aspirant. Aspirant must accept the task, if not, initiation fails imidiately and results in aspirants early demise, because he lost cartels respect even before gaining it. Aspirant then tries to finish the task, and contacts the member after. Member then evaluates the result, if aspirant completed the task, he informs him that he suceeded and initiation is complete. If not, he evaluates severity of the fail and the proceeds as with failed background check.
+\subsubsection{Trade Initiation}
+An outside trader \oact{contacts a cartel trader with an offer}
+\oact{[TK03/rq]}. The cartel trader revises the offer and
+\iact{determines whether it can be completed (enough goods, available
+logistics, and/or manpower) and should be completed (trustworthy outside
+trader, moderate risk)}. Then he informs the outside trader, either
+\oact{accepting [TK03/pm]} or \oact{rejecting [TK03/dc]} the offer. When the
+offer is rejected, the outside trader can file an updated offer. If the offer
+is accepted, the cartel trader \iact{contacts the logistics department verbally
+or using secure phone lines} and \oact{requests payment from the outside
+trader} \oact{[TK06/rq]}. Payment can happen at various stages of the order
+process, depending on the level of trust in the outside trader. New or
+untrustworthy subjects must pay upfront; long-term cartel associates or friends
+can pay after completion.
 
-### Initiation completion
-When aspirant completes the task, he can (more so must) become a member, he accepts by showing on his initiation ceremony. His patron (member who led the initiation) brands him with cartel insignia and then contact his higher ups, informing him of the process so the higher up can update company documentation and record that corresponding department has a new member. From now on aspirant is officialy a new member.
+\subsubsection{Order Fulfillment}
+The regional logistics manager is \iact{informed by the trader of the details
+of the order}. He \iact{looks over the inventory and informs the trader whether
+the order can be completed}. If not, the cartel can terminate the process at
+this point and contact the outside trader to say that the order cannot be
+fulfilled. If the manager \oact{accepts the order} \oact{[TK04/pm]}, he then
+assigns warehouse workers to pack the order and \dact{records the amounts in
+the inventory system himself (pen and paper)}. After the order items are
+collected, he \iact{checks whether any smuggler is available}. If yes, the
+order is given to him and warehouse work is finished. The manager then
+\oact{contacts the trader to say that the order has been sent}
+\oact{[TK04/da]}. If not, the order is put on hold until a smuggler is
+available. In this case, the manager \iact{contacts the trader to say that the
+order will be delayed}.
 
-## Trade
+\subsubsection{Delivery}
+A smuggler \oact{receives a request to deliver an order from the logistics
+manager} \oact{[TK05/rq]}. If he does not have the capacity for it, he can
+\oact{reject it} \oact{[TK05/dc]}. In the other case, he \oact{accepts the
+order} \oact{[TK05/pm]} and starts the delivery. He is
+\iact{given details and optional contact information for the outside trader}.
+After he completes the delivery, he \oact{informs the logistics manager that
+the order has been completed} \oact{[TK05/da]}; the manager then
+\oact{confirms it with the cartel trader} \oact{[TK05/ac]}. In the case of an
+unsuccessful delivery, the contact chain is the same, but it is in the best
+interest of the smuggler to retrieve as much of the order as possible and
+return it to the cartel warehouses. If he does not do this, he risks a thorough
+investigation.
 
-### Trade initiation
+\subsubsection{Payment}
+As stated before, payment can be upfront or after the order is finished.
+Payments are made strictly in cash; they can happen in person when the outside
+trader brings cash to the cartel trader or to a lower-ranked member or
+associate. Payment can also be left in a trusted dead drop.
+The cartel trader \iact{informs the outside trader of the payment options}. The
+outside trader can then \oact{accept and continue to fulfillment}
+\oact{[TK06/pm]} or propose a different form; it is then up to the cartel
+trader to decide whether the payment can be made. After the outside trader
+\oact{completes the payment} \oact{[TK06/da]}, the cartel trader
+\iact{checks whether there is enough money}. If yes, \oact{the payment is
+finished} \oact{[TK06/ac]} and the cartel trader
+\dact{records it in the system (pen and paper)}. If the payment is
+insufficient, the cartel trader has several options. The first option is not
+to accept the trade and to terminate the order. Alternatively, he can accept
+the payment and make the outside trader swear to finish the payment later. The
+cartel trader can also \oact{reject the payment} \oact{[TK06/rj]} if there is
+enough cash, for example, if the outside trader had an attitude.
 
-Outside trader contacts cartel trader with an offer. Cartel trader revise the offer and determines if it can (enough goods, available logistics and or manpower) and should (trustworthy outside trader, moderate risk) be completed. Then informs outside trader, either accepting or rejecting the offer. When offer is rejected outside trader can file an updated offer. If offer is accepted cartel trader contacts logistics department verbaly or using secure phone lines and requests payment from the outside trader. Payment can happen at various stages of the order process, depending on level fo trust to the outside trader. New or untrustworthy subjects must pay upfront, long term cartel associates or friends can pay after completion.
+\clearpage
 
-### Order fullfilment
-Regional logistics manager is informedd by trader with detail of order. He looks over inventory and informs the trader if order can be completed. If not, cartel can at this point terminate the process and contact outside trader that order can not be fulfilled. If manager accepts the order, he then assigns warehouse workers to pack the order and himself records the ammounts into inventory system (pen and paper). After order items are collected, ho checks if any smugler is available. If yes, the order is given to him and warehouse work is finished. Manager then contacts the trader that the order has been sent. If not, order is put on hold until smugler is available. In this case manager contacts the trader that the order will be delayed.
-
-### Delivery
-A smugler recieves request do deliver an order from logistics manager. If he does not have capacity for it, he can reject it. In other case, he accpets the order and starts the delivery. He is given details and contact optionaly information for the outside trader. After he completes the delivery, he informs the logistics manager that the order is completed, who then confirms it with the cartel trader. In case of unsuccesfull delivery, the contact chain is same, but it is in the best interest of the smugler to retrieve as much from the order to cartel warehouses. If he does not do this, he risks thorough invesigation. 
-
-### Payment
-As stated before, payment can be upfront, or after the order is finished. Payments are made strictly in cash, they can happen in person, by the outside trader bringing cash to cartel trader or to lower ranked member or associate. Payment can be also left in a trusted dead drop.
-Carte trader informs the outside trader of payment options, outside trader than accept and continue to fullfilemnt, or propose different form, it is then on carte trader do decide if the payment can be done. After outside trader completes the payment, cartel trader checks if there is enough money. If yes, payment is finished and cartel trader records it into system (pen and paper). If the payment is not enough, the cartel trader has several option. First option is to not accept the trade and terminate the order. Also, he can accpet the payment and make the outside trader swear to finish the payment later. Cartel trader can also reject the payment if there is enough cash, for example if the outside trader had an attitude.
-
-
-\begin{landscape}
 \section{OER Step 2: Identifying Transaction Kinds}
 
-\begin{table}[h]
-\caption{Extended Transaction Result Table}
-\label{tab:etrt}
-\begin{tabular}{|l||l|l|}
+\begin{table}[h!]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Extended Transaction Result Tables for TK01 and TK02}
+\label{tab:etrt-tk01-tk02}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.15\textwidth}|>{\raggedright\arraybackslash}p{0.36\textwidth}|>{\raggedright\arraybackslash}p{0.36\textwidth}|}
 \hline
-Transaction  & membership starting (TK01) & membership paying (TK02) \\ \hline
-Product      & [membership] is started  & the first fee of [membership] is paid \\ \hline
-Initiator      & aspirant member (CTAR01)   &  membership starter (AR01)\\ \hline
-Executor       & membership starter (AR01) & membership payer (AR02)       \\ \hline
-Request        & Sending a letter (\S1/1)  & Sends the invoices (\S2/1)   \\ \hline
-Promise        &  Application decision  (\S1/2)  &  Not Specified    \\ \hline
-Decline        &  Does not allow an applicant to become member (\S1/3)  & Not Specified  \\ \hline
-Declare        & The card is sent to the member (\S2/2) & A bank statement is received  (\S2/2) \\ \hline
-Reject         &  Not Specified             &  Not Specified   \\ \hline
-Accept         & Not Specified  &  Not Specified  \\ \hline
-Revoke Request & Not Specified                   & Not Specified        \\ \hline
-Revoke Promise & Not Specified                   &  Not Specified       \\ \hline
-Revoke Declare & Not Specified                    &  Not Specified      \\ \hline
-Revoke Accept  &  Not Specified             &   Not Specified             \\ \hline
+\textbf{Component} & \textbf{Initiation of a cartel member (TK01)} & \textbf{Execution of an initiation task (TK02)} \\
+\hline
+Transaction & Initiation of a cartel member & Execution of an initiation task \\
+\hline
+Product & Aspirant becomes a cartel member & The task is completed \\
+\hline
+Initiator & Membership aspirant (CTAR01) & Membership starter (AR01) \\
+\hline
+Executor & Membership starter (AR01) & Task completer (AR02) \\
+\hline
+Request & The aspirant asks whether they can become a member & The starter assigns the task and explains its details \\
+\hline
+Promise & The patron starts the initiation process & The completer verbally accepts the task \\
+\hline
+Decline & The aspirant is not taken to the process & The completer reports the task result \\
+\hline
+Declare & The aspirant is invited to their initiation ceremony & The completer informs the starter about the task result \\
+\hline
+Reject & The aspirant rejects their initiation & The starter rejects an unsatisfactory task result \\
+\hline
+Accept & The aspirant shows up at their initiation ceremony & The starter accepts the result and allows initiation to proceed \\
+\hline
+Revoke Request & The aspirant no longer wants to be a cartel member & \\
+\hline
+Revoke Promise & The cartel member terminates the initiation & The completer withdraws the promise and stops working on the task \\
+\hline
+Revoke Declare & & \\
+\hline
+Revoke Accept & & \\
+\hline
 \end{tabular}
 \end{table}
 
+\clearpage
 
+\begin{table}[h!]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Extended Transaction Result Tables for TK03 and TK04}
+\label{tab:etrt-tk03-tk04}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.15\textwidth}|>{\raggedright\arraybackslash}p{0.36\textwidth}|>{\raggedright\arraybackslash}p{0.36\textwidth}|}
+\hline
+\textbf{Component} & \textbf{Trade Initiation (TK03)} & \textbf{Order Fulfillment (TK04)} \\
+\hline
+Transaction & Trade initiation & Order fulfillment \\
+\hline
+Product & The trade offer is accepted & The order has been sent \\
+\hline
+Initiator & Outside trader (CTAR03) & Cartel trader (AR03) \\
+\hline
+Executor & Cartel trader (AR03) & Regional logistics manager (AR04) \\
+\hline
+Request & The outside trader contacts the cartel trader with an offer & The cartel trader gives the manager the order details \\
+\hline
+Promise & The cartel trader accepts the offer & The manager accepts the order \\
+\hline
+Decline & The cartel trader rejects the offer & The manager informs the trader that the order cannot be completed \\
+\hline
+Declare & Not specified & The manager informs the trader that the order has been sent \\
+\hline
+Reject & Not specified & Not specified \\
+\hline
+Accept & Not specified & Not specified \\
+\hline
+Revoke Request & Not specified & Not specified \\
+\hline
+Revoke Promise & Not specified & Not specified \\
+\hline
+Revoke Declare & Not specified & Not specified \\
+\hline
+Revoke Accept & Not specified & Not specified \\
+\hline
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{table}[h!]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Extended Transaction Result Tables for TK05 and TK06}
+\label{tab:etrt-tk05-tk06}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.15\textwidth}|>{\raggedright\arraybackslash}p{0.36\textwidth}|>{\raggedright\arraybackslash}p{0.36\textwidth}|}
+\hline
+\textbf{Component} & \textbf{Delivery (TK05)} & \textbf{Payment (TK06)} \\
+\hline
+Transaction & Delivery & Payment \\
+\hline
+Product & The order is delivered & The payment is completed \\
+\hline
+Initiator & Regional logistics manager (AR04) & Cartel trader (AR03) \\
+\hline
+Executor & Smuggler (AR05) & Outside trader (AR06) \\
+\hline
+Request & The logistics manager requests delivery of the order & The cartel trader requests payment from the outside trader \\
+\hline
+Promise & The smuggler accepts the order & The outside trader accepts and continues to fulfillment \\
+\hline
+Decline & The smuggler rejects the request when capacity is unavailable & Not specified \\
+\hline
+Declare & The smuggler informs the manager that delivery is complete & The outside trader completes the payment \\
+\hline
+Reject & Not specified & The cartel trader rejects the payment \\
+\hline
+Accept & The manager confirms the completed delivery with the cartel trader & The cartel trader accepts the completed payment \\
+\hline
+Revoke Request & Not specified & Not specified \\
+\hline
+Revoke Promise & Not specified & Not specified \\
+\hline
+Revoke Declare & Not specified & Not specified \\
+\hline
+Revoke Accept & Not specified & Not specified \\
+\hline
+\end{tabular}
+\end{table}
 
 \section{OER Step 2: Identifying Actor Roles}
-
-\begin{table}[h]
-\caption{Subject Actor Table}
-\label{tab:subjectactortable}
-\begin{tabular}{|l|l|l|l|}
-\hline
-  & aspirant member (CTAR01)       & membership starter (AR01)  & membership payer (AR02)  \\ \hline
-Administrator   &  & X  &   \\ \hline
-Customer & X &  & X \\ \hline
-\end{tabular}
-\end{table}
-
-\end{landscape}
 
 \section{OER Step 3: Producing the diagrams}
 
