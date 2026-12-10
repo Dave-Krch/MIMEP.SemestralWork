@@ -37,7 +37,7 @@ Because the criminal world can change very quickly, the target of an initiation 
 
 \subsubsection{``A Hit''}
 
-Ordering ``a hit'' is another important process in the organization. It is used to settle scores with rival cartels, former members, or trade associates, and most importantly for our analysis, to \oact{take care of failed aspirants [TK03]}. The process is straightforward:
+Ordering ``a hit'' is another important process in the organization. It is used to settle scores with rival cartels, former members, or trade associates, and most importantly for our analysis, to \oact{take care of failed aspirants, or unsatisfied customers [TK03]}. The process is straightforward:
 
 The cartel member who wants to order the hit \oact{contacts a sicario [TK03/rq]}, \iact{giving them information on how to find the target and how they must be taken care of}. If a sicario is free and able to execute the hit, they \oact{answer the member right away [TK03/pm]} and continue to \oact{carry out the task [TK03]}. (If busy or unable, they \oact{decline [TK03/dc]}). After the hit is completed, the sicario contacts the member who ordered it and \oact{reports how it went [TK03/da]}. The member then \oact{acknowledges the report and considers the hit complete [TK03/ac]}.
 
@@ -61,7 +61,7 @@ After the order is \oact{delivered [TK04/da]}, the outside trader \iact{checks w
 
 Due to security reasons, payment is done exclusively in person in cash. Once the terms of the trade are agreed upon, the cartel trader \oact{requests payment from the outside trader [TK05/rq]} and \iact{specifies a safe meeting location and time}. For standard customers, this happens before the order is prepared, for trusted long-term associates, it takes place only after the delivery has been accepted.
 
-The outside trader \oact{agrees to the payment terms [TK05/pm]} and arrives at the agreed location with the cash, \oact{handing it over [TK05]} \oact{[TK05/da]}. The cartel trader, or a designated courier, meets the outside trader, \iact{counts the bills, and verifies that the money is not counterfeit}. If the amount is short or the bills are fake, the cartel trader \oact{rejects the payment [TK05/rj]} and \oact{cancels the trade [TK04/rv pm]} (or, in the case of a post-delivery payment, \oact{escalates the issue to an enforcer [TK03/rq]}). If everything is in order, the cartel trader \oact{accepts the cash [TK05/ac]}, confirming that the payment is complete, and either \oact{initiates order preparation [TK06/rq]} or \oact{closes the trade [TK04/ac]}.
+The outside trader \oact{agrees to the payment terms [TK05/pm]} and arrives at the agreed location with the cash, \oact{handing it over [TK05]} \oact{[TK05/da]}. The cartel trader, or a designated courier, meets the outside trader, \iact{counts the bills, and verifies that the money is not counterfeit}. If the amount is short or the bills are fake, the cartel trader \oact{rejects the payment [TK05/rj]} and \oact{cancels the trade [TK04/rv pm]} (or, in the case of a post-delivery payment, \oact{escalates the issue to a sicario [TK03/rq]}). If everything is in order, the cartel trader \oact{accepts the cash [TK05/ac]}, confirming that the payment is complete, and either \oact{initiates order preparation [TK06/rq]} or \oact{closes the trade [TK04/ac]}.
 
 \subsubsection{Preparing the Order}
 
@@ -287,6 +287,7 @@ Revoke Accept & Not specified \\
 \end{tabular}
 \end{table}
 
+\begin{landscape}
 \section{OER Step 2: Identifying Actor Roles}
 
 The subject-actor mapping distinguishes real organizational positions from
@@ -296,8 +297,8 @@ people occupying the corresponding position.
 
 \begin{table}[h!]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
+\small
+\setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.15}
 \caption{Subject-Actor Table}
 \label{tab:subject-actor}
@@ -321,6 +322,7 @@ Smuggler &  &  &  &  &  &  &  &  &  & X \\
 \hline
 \end{tabular}
 \end{table}
+\end{landscape}
 
 \section{OER Step 3: Producing the diagrams}
 
@@ -331,6 +333,35 @@ Smuggler &  &  &  &  &  &  &  &  &  & X \\
 	\caption{A CSD Model of Volley~\cite{dietz2020enterprise}}
 	\label{fig:csdModel}
 \end{figure}
+
+\subsection{Transaction Product Table}
+\begin{table}[h!]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Transactor Product Table (TPT)}
+\label{tab:tpt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.30\textwidth}|>{\raggedright\arraybackslash}p{0.33\textwidth}|>{\raggedright\arraybackslash}p{0.27\textwidth}|}
+\hline
+\textbf{Transaction kind} & \textbf{Product kind} & \textbf{Executor role} \\
+\hline
+TK01\quad New member initiation & PK01\quad [membership] is started & AR01\quad Membership starter \\
+\hline
+TK02\quad Initiation-task completion & PK02\quad [initiation task] is completed & AR02\quad Initiation-task completer \\
+\hline
+TK03\quad Hit & PK03\quad [hit] is executed & AR04\quad Hit executor \\
+\hline
+TK04\quad Trade & PK04\quad [trade] is completed & AR05\quad Trade completer \\
+\hline
+TK05\quad Trade payment & PK05\quad the price of [trade] is paid & AR06\quad Payer \\
+\hline
+TK06\quad Order preparation & PK06\quad the order of [trade] is prepared & AR07\quad Order preparer \\
+\hline
+TK07\quad Order delivery & PK07\quad the order of [trade] is delivered & AR08\quad Order deliverer \\
+\hline
+\end{tabular}
+\end{table}
 
 \subsection{Process Structure Diagram}
 
