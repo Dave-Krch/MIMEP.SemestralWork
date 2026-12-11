@@ -134,19 +134,19 @@ Executor & Membership starter (AR01) & Initiation-task completer (AR02) \\
 \hline
 Request & The aspirant asks the patron whether they can become a member & The patron calls the aspirant and explains what has to be done \\
 \hline
-Promise & The patron says that membership is possible provided that the aspirant completes an initiation task & The aspirant accepts the assignment \\
+Promise & The patron says that membership is possible provided that the aspirant completes an initiation task & The aspirant starts working on the assignment \\
 \hline
 Decline & The patron tells the aspirant that they are not fit to join and may try again in the future & The aspirant concludes that the task is not feasible and leaves the country without contacting the cartel again \\
 \hline
-Declare & After a successfully completed initiation task, the patron invites the aspirant to the initiation ceremony & The aspirant reports the task result to the patron, in person or by phone \\
+Declare & Patron invites the aspirant to the initiation ceremony & The aspirant reports the task result to the patron, in person or by phone \\
 \hline
-Reject & The aspirant leaves the country instead of attending the ceremony & The patron rejects an unsatisfactory result and, depending on severity, either tells the aspirant directly or orders a hit (TK03) \\
+Reject & The aspirant leaves the country instead of attending the ceremony & The patron either tells the aspirant directly or orders a hit (TK03) \\
 \hline
-Accept & The aspirant shows up at the ceremony and accepts the initiation, officially becoming a member & The patron accepts a result completed on time and without complications and invites the aspirant to the initiation ceremony (TK01) \\
+Accept & The aspirant shows up at the ceremony & The patron invites the aspirant to the initiation ceremony (TK01) \\
 \hline
-Revoke Request & Not specified & The patron withdraws the task request and tells the aspirant to stop when the target regains the cartel's favor; if the aspirant ignores this, the task can still be reported and accepted \\
+Revoke Request & Not specified & Patron tells the aspirant to stop working on the task \\
 \hline
-Revoke Promise & After an unsatisfactory task result, the patron withdraws the promise, either telling the aspirant directly (minor failure) or ordering a hit (TK03), in which case the failure is communicated non-verbally & Not specified \\
+Revoke Promise & After an unsatisfactory task result, The patron either tells the aspirant directly or orders a hit (TK03) & Not specified \\
 \hline
 Revoke Declare & Not specified & Not specified \\
 \hline
@@ -178,9 +178,9 @@ Executor & Hit executor (AR04) & Trade completer (AR05) \\
 \hline
 Request & A cartel member contacts a sicario and describes how to find the target and how they must be taken care of & The outside trader contacts the cartel trader with an offer, by secure phone or in person \\
 \hline
-Promise & A free sicario who is able to execute the hit answers the member right away & The cartel trader, after checking the inventory and trusting the outside trader, says that the trade will proceed \\
+Promise & A free sicario who is able to execute the hit answers the member right away & The cartel trader says that the trade will proceed \\
 \hline
-Decline & A busy or unable sicario declines the hit & The cartel trader declines an offer that cannot be fulfilled or comes from an untrustworthy trader; the outside trader may respond with a counter-offer \\
+Decline & A busy or unable sicario declines the hit & The cartel trader says that the trade can not proceed in this form \\
 \hline
 Declare & The sicario contacts the member and reports how the hit went & After delivery, the cartel trader closes up the trade with the outside trader \\
 \hline
@@ -190,7 +190,7 @@ Accept & The member acknowledges the report and considers the hit complete & The
 \hline
 Revoke Request & Not specified & The outside trader proposes a further revision of a revised offer \\
 \hline
-Revoke Promise & Not specified & The cartel trader withdraws or revises the offer when the order cannot be completed as agreed, or cancels the trade after rejected payment \\
+Revoke Promise & Not specified & The cartel trader tells the customer that the order cannot be completed as agreed, or cancels the trade after rejected payment \\
 \hline
 Revoke Declare & Not specified & Not specified \\
 \hline
@@ -220,11 +220,11 @@ Initiator & Trade completer (AR05) & Trade completer (AR05) \\
 \hline
 Executor & Payer (AR06) & Order preparer (AR07) \\
 \hline
-Request & The cartel trader requests payment and specifies a safe meeting location and time, before order preparation or, for trusted associates, after delivery & The cartel trader gives the department manager a list of the required goods \\
+Request & The cartel trader requests payment and tells details to the customer & The cartel trader gives the department manager a list of the required goods \\
 \hline
-Promise & The outside trader agrees to the payment terms & The manager says that the department can fill the order and states how long the preparation should take \\
+Promise & The outside trader verbaly agrees to the payment terms & The manager says that the department can fill the order and states how long the preparation should take \\
 \hline
-Decline & Not specified & The manager says that the department cannot fill the order; the cartel trader then contacts another department \\
+Decline & Not specified & The manager says that the department cannot fill the order \\
 \hline
 Declare & The outside trader arrives with the cash and hands it over & The manager contacts the cartel trader when the order is ready \\
 \hline
@@ -234,7 +234,7 @@ Accept & The cartel trader accepts the cash, confirming that the payment is comp
 \hline
 Revoke Request & Not specified & Not specified \\
 \hline
-Revoke Promise & Not specified & Not specified, the trader instead revises or cancels the trade (TK04) when no department can fill the order \\
+Revoke Promise & Not specified & Not specified \\
 \hline
 Revoke Declare & Not specified & Not specified \\
 \hline
@@ -268,7 +268,7 @@ Request & The cartel trader contacts the smuggler with the delivery details \\
 \hline
 Promise & The smuggler promises to carry out the delivery and states when it should be completed \\
 \hline
-Decline & The smuggler refuses, for example because the delivery is too dangerous; the cartel trader then finds another smuggler \\
+Decline & The smuggler refuses \\
 \hline
 Declare & The smuggler contacts the cartel trader and reports how the delivery went \\
 \hline
@@ -278,7 +278,7 @@ Accept & The cartel trader thanks the smuggler and goes on to close up the trade
 \hline
 Revoke Request & Not specified \\
 \hline
-Revoke Promise & Not specified, the trader instead revises or terminates the trade (TK04) when no smuggler takes the job \\
+Revoke Promise & Not specified \\
 \hline
 Revoke Declare & Not specified \\
 \hline
@@ -372,7 +372,7 @@ TK07\quad Order delivery & PK07\quad the order of [trade] is delivered & AR08\qu
 \end{figure}
 
 \begin{figure}[htbp]\centering
-	\includegraphics[width=0.90\textwidth]{pic/psd-trade.png}
+	\includegraphics[width=0.90\textwidth]{pic/psd-trade.jpg}
 	\caption{Process Structure Diagram for the trade transaction and its payment, order, delivery, and escalation subtransactions, following the DEMO notation~\cite{dietz2020enterprise}}
 	\label{fig:psdTrade}
 \end{figure}
