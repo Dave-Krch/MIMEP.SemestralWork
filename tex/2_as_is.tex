@@ -113,6 +113,53 @@ TK07 & Order delivery & Order is delivered to customer & Trade completer (AR05) 
 \end{tabular}
 \end{table}
 
+
+\begin{table}[h!]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Extended Transaction Result Tables for TK03 and TK04}
+\label{tab:etrt-tk03-tk04}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.15\textwidth}|>{\raggedright\arraybackslash}p{0.36\textwidth}|>{\raggedright\arraybackslash}p{0.36\textwidth}|}
+\hline
+\textbf{Component} & \textbf{New member initiation (TK01)} & \textbf{Hit (TK03)} \\
+\hline
+Transaction & New member initiation & Hit \\
+\hline
+Product & Aspirant becomes a cartel member & Target is dealt with \\
+\hline
+Initiator & Membership aspirant (CTAR01) & Hit orderer (AR03) \\
+\hline
+Executor & Membership starter (AR01) & Hit executor (AR04) \\
+\hline
+Request & The aspirant tells cartel member that they want to become a member & A cartel member contacts a sicario and requests a hit \\
+\hline
+Promise & The patron says that membership
+is possible provided that the
+aspirant completes an initiation
+task & Sicario answers the member right away \\
+\hline
+Decline & The patron tells the aspirant that they are not fit to join & Sicario declines the hit \\
+\hline
+Declare & Patron invites the aspirant to the
+initiation ceremony & Sicario contacts the member and reports how the hit went \\
+\hline
+Reject & The aspirant leaves the country & Not specified \\
+\hline
+Accept & The aspirant shows up at the ceremony
+ & The member acknowledges the report and considers the hit complete \\
+\hline
+Revoke Request & Not specified & Not Specified \\
+\hline
+Revoke Promise &  The patron either tells the
+aspirant directly or orders a hit
+(TK03) & Not specified \\
+\hline
+\end{tabular}
+\end{table}
+
+
 \begin{table}[h!]
 \centering
 \small
