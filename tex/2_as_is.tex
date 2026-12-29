@@ -96,19 +96,19 @@ If everything went alright, the cartel trader \oact{thanks the smuggler [TK07/ac
 \hline
 \textbf{ID} & \textbf{Transaction} & \textbf{Product} & \textbf{Initiator} & \textbf{Executor} \\
 \hline
-TK01 & New member initiation & Aspirant becomes a cartel member & Membership aspirant (CTAR01) & Membership starter (AR01) \\
+TK01 & Member initiation & {[member]} is initiated & Membership aspirant (CTAR01) & Member initiator (AR01) \\
 \hline
-TK02 & Initiation-task completion & Initiation-task result is accepted & membership starter (AR01) & Initiation-task completer (AR02) \\
+TK02 & Initiation-task completion & {[initiation task]} is completed & Member initiator (AR01) & Initiation-task completer (AR02) \\
 \hline
-TK03 & Hit & Target is dealt with & Hit orderer (AR03) & Hit executor (AR04) \\
+TK03 & Hit & {[hit]} is executed & Hit orderer (AR03) & Hit executor (AR04) \\
 \hline
-TK04 & Trade & Agreed trade is completed & Trade requester (CTAR02) & Trade completer (AR05) \\
+TK04 & Trade & {[trade]} is completed & Trade requester (CTAR02) & Trade completer (AR05) \\
 \hline
-TK05 & Trade payment & Payment is complete & Trade completer (AR05) & Payer (AR06) \\
+TK05 & Trade payment & The price of [trade] is paid & Trade completer (AR05) & Payer (AR06) \\
 \hline
-TK06 & Order preparation & Order is prepared and ready to ship & Trade completer (AR05) & Order preparer (AR07) \\
+TK06 & Order preparation & The order of [trade] is prepared & Trade completer (AR05) & Order preparer (AR07) \\
 \hline
-TK07 & Order delivery & Order is delivered to customer & Trade completer (AR05) & Order deliverer (AR08) \\
+TK07 & Order delivery & The order of [trade] is delivered & Trade completer (AR05) & Order deliverer (AR08) \\
 \hline
 \end{tabular}
 \end{table}
@@ -124,15 +124,15 @@ TK07 & Order delivery & Order is delivered to customer & Trade completer (AR05) 
 \label{tab:etrt-tk03-tk04}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{8.7cm}|>{\raggedright\arraybackslash}p{8.7cm}|}
 \hline
-\textbf{Component} & \textbf{New member initiation (TK01)} & \textbf{Hit (TK03)} \\
+\textbf{Component} & \textbf{Member initiation (TK01)} & \textbf{Hit (TK03)} \\
 \hline
-Transaction & New member initiation & Hit \\
+Transaction & Member initiation & Hit \\
 \hline
-Product & Aspirant becomes a cartel member & Target is dealt with \\
+Product & {[member]} is initiated & {[hit]} is executed \\
 \hline
 Initiator & Membership aspirant (CTAR01) & Hit orderer (AR03) \\
 \hline
-Executor & Membership starter (AR01) & Hit executor (AR04) \\
+Executor & Member initiator (AR01) & Hit executor (AR04) \\
 \hline
 Request & The aspirant tells cartel member that they want to become a member & A cartel member contacts a sicario and requests a hit \\
 \hline
@@ -171,15 +171,15 @@ aspirant directly or orders a hit
 \label{tab:etrt-tk01-tk02}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{0.15\textwidth}|>{\raggedright\arraybackslash}p{0.36\textwidth}|>{\raggedright\arraybackslash}p{0.36\textwidth}|}
 \hline
-\textbf{Component} & \textbf{New member initiation (TK01)} & \textbf{Initiation-task completion (TK02)} \\
+\textbf{Component} & \textbf{Member initiation (TK01)} & \textbf{Initiation-task completion (TK02)} \\
 \hline
-Transaction & New member initiation & Initiation-task completion \\
+Transaction & Member initiation & Initiation-task completion \\
 \hline
-Product & Aspirant becomes a cartel member & Initiation-task result is accepted \\
+Product & {[member]} is initiated & {[initiation task]} is completed \\
 \hline
-Initiator & Membership aspirant (CTAR01) & Membership starter (AR01) \\
+Initiator & Membership aspirant (CTAR01) & Member initiator (AR01) \\
 \hline
-Executor & Membership starter (AR01) & Initiation-task completer (AR02) \\
+Executor & Member initiator (AR01) & Initiation-task completer (AR02) \\
 \hline
 Request & The aspirant asks the patron whether they can become a member & The patron calls the aspirant and explains what has to be done \\
 \hline
@@ -219,7 +219,7 @@ Revoke Accept & Not specified & Not specified \\
 \hline
 Transaction & Hit & Trade \\
 \hline
-Product & Target is dealt with & Agreed trade is completed \\
+Product & {[hit]} is executed & {[trade]} is completed \\
 \hline
 Initiator & Hit orderer (AR03) & Trade requester (CTAR02) \\
 \hline
@@ -263,7 +263,7 @@ Revoke Accept & Not specified & Not specified \\
 \hline
 Transaction & Trade payment & Order preparation \\
 \hline
-Product & Payment is complete & Order is prepared and ready to ship \\
+Product & The price of [trade] is paid & The order of [trade] is prepared \\
 \hline
 Initiator & Trade completer (AR05) & Trade completer (AR05) \\
 \hline
@@ -307,7 +307,7 @@ Revoke Accept & Not specified & Not specified \\
 \hline
 Transaction & Order delivery \\
 \hline
-Product & Order is delivered to customer \\
+Product & The order of [trade] is delivered \\
 \hline
 Initiator & Trade completer (AR05) \\
 \hline
@@ -378,7 +378,7 @@ Smuggler &  &  &  &  &  &  &  &  &  & X \\
 \subsection{Coordination Structure Diagram}
 
 \begin{figure}[htbp]\centering
-	\includegraphics[width=0.95\textwidth]{pic/csd-2.0.png}
+	\includegraphics[width=0.95\textwidth]{pic/csd-2.1.png}
 	\caption{Coordination Structure Diagram of the in-scope cartel transactions, following the DEMO notation~\cite{dietz2020enterprise}}
 	\label{fig:csdModel}
 \end{figure}
@@ -395,7 +395,7 @@ Smuggler &  &  &  &  &  &  &  &  &  & X \\
 \hline
 \textbf{Transaction kind} & \textbf{Product kind} & \textbf{Executor role} \\
 \hline
-TK01\quad New member initiation & PK01\quad [membership] is started & AR01\quad Membership starter \\
+TK01\quad Member initiation & PK01\quad [member] is initiated & AR01\quad Member initiator \\
 \hline
 TK02\quad Initiation-task completion & PK02\quad [initiation task] is completed & AR02\quad Initiation-task completer \\
 \hline
@@ -421,19 +421,38 @@ TK07\quad Order delivery & PK07\quad the order of [trade] is delivered & AR08\qu
 \end{figure}
 
 \begin{figure}[htbp]\centering
-	\includegraphics[width=0.90\textwidth]{pic/psd-trade.jpg}
+	\includegraphics[width=0.90\textwidth]{pic/psd-trade-2.1.png}
 	\caption{Process Structure Diagram for the trade transaction and its payment, order, delivery, and escalation subtransactions, following the DEMO notation~\cite{dietz2020enterprise}}
 	\label{fig:psdTrade}
 \end{figure}
 
+\clearpage
+
 \subsection{Object Fact Diagram}
 
-\begin{figure}[h]\centering
-	\includegraphics[width=12cm]{pic/VolleyOFD.png}
-	\caption{An Object Fact Diagram of Volley~\cite{dietz2020enterprise}}
-	\label{fig:ofdModel}
+The Object Fact Diagram is split into two parts so that each one stays readable. \Cref{fig:ofdTrade} covers the trade tree with the products of TK04 to TK07, and \Cref{fig:ofdHit} covers the membership tree with the products of TK01 to TK03, including the hit. The two parts form one model, so an entity that appears in both of them is the same entity:
+
+\begin{itemize}
+    \item \textbf{OUTER PERSON} is anyone outside the cartel. In the trade part, they request and pay for a trade. In the hit part, they are the aspirant who completes an initiation task, or the target of a hit.
+    \item \textbf{CARTEL MEMBER} is created by TK01. It is therefore an internal entity in the hit part and is only referenced, in grey, in the trade part. Traders, smugglers, department managers, and sicarios are all cartel members. The variable [member] in the product of TK01 refers to this entity. The trader who completes a trade can also be the orderer of a hit, but the hit itself holds no reference to the trade.
+\end{itemize}
+
+Entities drawn in grey are not created by the transactions of the part in which they are shown. The diagrams state the cardinality at the domain side of each property. Where none is given at the range side, exactly one entity belongs there. Dashed arrows lead from a general entity to its specialization.
+
+\begin{figure}[htbp]\centering
+	\includegraphics[width=\textwidth]{pic/ofd-trade.png}
+	\caption{Object Fact Diagram of the trade and its payment, order preparation, and order delivery, following the DEMO notation~\cite{dietz2020enterprise}}
+	\label{fig:ofdTrade}
 \end{figure}
 
+\begin{figure}[htbp]\centering
+	\includegraphics[width=\textwidth]{pic/ofd-hit.png}
+	\caption{Object Fact Diagram of the member initiation, initiation task, and hit, following the DEMO notation~\cite{dietz2020enterprise}}
+	\label{fig:ofdHit}
+\end{figure}
+
+
+\clearpage
 
 \section{Summary}
 
